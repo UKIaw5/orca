@@ -10,6 +10,7 @@ import { RecoverableRenderErrorBoundary } from '../components/error-boundaries/R
 import { CrashReportDialog } from '../components/crash-report/CrashReportDialog'
 import { MarkdownTemplatePicker } from '../components/editor/markdown/documents/MarkdownTemplatePicker'
 import RecentTabSwitcher from '../components/tab-bar/recent-switcher/RecentTabSwitcher'
+import { TranslateSelectionShortcut } from '../components/translation/TranslateSelectionShortcut'
 import { SkillFreshnessUpdateDialogHost } from '../components/skills/freshness/SkillFreshnessUpdateDialogHost'
 import {
   SecondaryStarNagRunObserver,
@@ -382,6 +383,7 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
           </OverlayBoundary>
         </Suspense>
       )}
+      <TranslateSelectionShortcut />
       <OverlayBoundary boundaryId="overlay.recent-tab-switcher" resetKey={activeView}>
         <RecentTabSwitcher />
       </OverlayBoundary>
