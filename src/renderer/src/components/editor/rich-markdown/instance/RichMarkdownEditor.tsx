@@ -24,6 +24,7 @@ import {
   isRichMarkdownTableContextCommand,
   runRichMarkdownContextCommand
 } from '../commands/rich-markdown-context-command-routing'
+import { installRichMarkdownTranslateSelection } from '../../rich-markdown-translate-selection'
 import { useRichMarkdownSpellcheckAttribute } from './rich-markdown-spellcheck'
 import { useRichMarkdownPendingFocus } from './useRichMarkdownPendingFocus'
 import { useRichMarkdownPendingAnchor } from './useRichMarkdownPendingAnchor'
@@ -315,6 +316,8 @@ export default function RichMarkdownEditor({
       })
     })
   }, [handleLocalImagePick, toggleLinkFromToolbar])
+
+  useEffect(() => (editor ? installRichMarkdownTranslateSelection(editor) : undefined), [editor])
 
   const search = useRichMarkdownSearch({ editor, rootRef, scrollContainerRef })
   // Refresh callbacks before paint so ProseMirror handlers cannot observe a passive-effect delay.
