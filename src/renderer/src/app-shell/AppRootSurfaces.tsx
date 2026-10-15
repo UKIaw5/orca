@@ -17,6 +17,7 @@ import {
   StarNagAgentValueMomentObserver
 } from '../components/star-nag/StarNagAgentValueMomentObserver'
 import { McpStaleTerminalsStartupOffer } from '../components/settings/mcp-servers/McpStaleTerminalsStartupOffer'
+import { DomSelectionTranslateMenu } from '../components/translation/DomSelectionTranslateMenu'
 import { TranslationPopup } from '../components/translation/TranslationPopup'
 import { LanguagePackDiscoveryHost } from '../components/languages/LanguagePackDiscoveryHost'
 import { PluginInstallTrustDialogHost } from '../components/plugins/dialogs/PluginInstallTrustDialogHost'
@@ -386,6 +387,7 @@ export const AppRootSurfaces = memo(function AppRootSurfaces({
       )}
       <TranslateSelectionShortcut />
       <TranslationPopup />
+      <DomSelectionTranslateMenu />
       <OverlayBoundary boundaryId="overlay.recent-tab-switcher" resetKey={activeView}>
         <RecentTabSwitcher />
       </OverlayBoundary>
