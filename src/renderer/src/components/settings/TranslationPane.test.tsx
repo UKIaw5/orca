@@ -7,7 +7,7 @@ vi.mock('@/i18n/i18n', () => ({
   translate: (_key: string, fallback: string, params?: Record<string, string>) =>
     fallback.replace(/\{\{(\w+)\}\}/g, (_match, name: string) => params?.[name] ?? '')
 }))
-vi.mock('@/hooks/useShortcutLabel', () => ({ useShortcutLabel: () => 'Unassigned' }))
+vi.mock('@/lib/keyboard/useShortcutLabel', () => ({ useShortcutLabel: () => 'Unassigned' }))
 type StoreState = { settings: { terminalRightClickToPaste?: boolean } | null }
 const storeState: StoreState = { settings: null }
 vi.mock('../../store', () => ({
